@@ -1,3 +1,9 @@
+# 31.0
+* set PHP memory_limit to -1
+
+# 31
+* Update Magento coding standard to version 31
+
 # 27.1
 * Removal of `Missing short description` test
 

@@ -3,7 +3,7 @@
     "description": "Tools for static testing Magento code",
     "type": "project",
 	"license": "GPLv2",
-    "version": "27.1",
+    "version": "31.1",
     "authors": [
         {
             "name": "Stjepan Udovicic",
@@ -12,9 +12,9 @@
     ],
     "require": {
         "magento/marketplace-eqp": "^2.0.1",
-        "magento/magento-coding-standard": "^27.0",
+        "magento/magento-coding-standard": "33",
         "squizlabs/php_codesniffer": "^3.7.1",
-        "sirbrillig/phpcs-variable-analysis": "2.11.9",
+        "sirbrillig/phpcs-variable-analysis": "2.11.17",
         "cweagans/composer-patches": "~1.0"
     },
     "require-dev": {
@@ -22,10 +22,10 @@
     },
     "scripts": {
         "post-install-cmd": [
-            "\"vendor/bin/phpcs\" --config-set installed_paths ./../../magento/marketplace-eqp,./../../../custom-standards,./../../magento/magento-coding-standard,./../../sirbrillig/phpcs-variable-analysis,./../../phpcompatibility/php-compatibility"
+            "\"vendor/bin/phpcs\" --config-set installed_paths ./../../magento/marketplace-eqp,./../../../custom-standards,./../../magento/magento-coding-standard,./../../sirbrillig/phpcs-variable-analysis,./../../magento/php-compatibility-fork"
         ],
         "post-update-cmd": [
-            "\"vendor/bin/phpcs\" --config-set installed_paths ./../../magento/marketplace-eqp,./../../../custom-standards,./../../magento/magento-coding-standard,./../../sirbrillig/phpcs-variable-analysis,./../../phpcompatibility/php-compatibility"
+            "\"vendor/bin/phpcs\" --config-set installed_paths ./../../magento/marketplace-eqp,./../../../custom-standards,./../../magento/magento-coding-standard,./../../sirbrillig/phpcs-variable-analysis,./../../magento/php-compatibility-fork"
         ]
     },
     "repositories": {
@@ -39,7 +39,7 @@
         "patches": {
             "squizlabs/php_codesniffer": {
                 "I disagree with type hints": "patches/typehint.patch",
-                "PHP 8.1 compat": "patches/codesniffer_compat.patch"
+		"PHP 81 compat": "patches/codesniffer_compat.patch"
             },
             "magento/marketplace-eqp": {
                 "phpcs incomaptibility": "patches/meqp-phpcs-compat.patch"
@@ -48,7 +48,8 @@
     },
     "config": {
         "allow-plugins": {
-            "cweagans/composer-patches": true
+            "cweagans/composer-patches": true,
+            "dealerdirect/phpcodesniffer-composer-installer": true
         }
     }
 }

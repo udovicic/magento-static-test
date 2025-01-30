@@ -1,13 +1,18 @@
-diff --git a/tests/Standards/AbstractSniffUnitTest.php b/tests/Standards/AbstractSniffUnitTest.php
-index c050a0c..206cc37 100644
---- a/tests/Standards/AbstractSniffUnitTest.php
-+++ b/tests/Standards/AbstractSniffUnitTest.php
-@@ -52,7 +52,7 @@ abstract class AbstractSniffUnitTest extends TestCase
-      *
-      * @return void
-      */
--    protected function setUp()
-+    protected function setUp(): void
-     {
-         $class = get_class($this);
-         $this->standardsDir = $GLOBALS['PHP_CODESNIFFER_STANDARD_DIRS'][$class];
+diff --git a/src/Util/Standards.php b/src/Util/Standards.php
+index ca1060b..57e92f3 100644
+--- a/src/Util/Standards.php
++++ b/src/Util/Standards.php
+@@ -33,6 +33,12 @@ class Standards
+         }
+ 
+         $resolvedInstalledPaths = [];
++        $vendorDir = dirname(dirname(dirname(dirname(__DIR__))));
++        $phpCompatibilityDir = $vendorDir . '/phpcompatibility/php-compatibility/PHPCompatibility';
++        if (is_dir($phpCompatibilityDir)) {
++            $resolvedInstalledPaths[] = $phpCompatibilityDir;
++        }
++
+         foreach ($installedPaths as $installedPath) {
+             if (substr($installedPath, 0, 1) === '.') {
+                 $installedPath = Common::realPath(__DIR__.$ds.'..'.$ds.'..'.$ds.$installedPath);
+
